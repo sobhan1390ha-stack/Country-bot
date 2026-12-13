@@ -6,8 +6,8 @@ from countryinfo import CountryInfo
 from flask import Flask
 import threading
 
-# ⚠️ توکن ربات خود را اینجا جایگزین کنید
-TOKEN = '8772573584:AAGuJBDot7B0FcHv0hXa5nm900qYmr-K36M'
+# ⚠️ توکن جدید خود را اینجا بگذارید
+TOKEN = '8772573584:AAHNwl5dX3GNo_MhL-jMH-N_Xq-YWDFTvjQ'
 bot = telebot.TeleBot(TOKEN)
 
 app = Flask(__name__)
@@ -24,7 +24,7 @@ def get_country_info(country_name):
         c = CountryInfo(country_name)
         data = c.info()
     except Exception:
-        return f"❌ اطلاعاتی برای «{country_name}» پیدا نشد.\nلطفاً نام کشور را به انگلیسی وارد کنید (مثلاً: Iran)."
+        return "❌ اطلاعاتی پیدا نشد. لطفاً نام انگلیسی را چک کنید."
 
     capital = data.get('capital', 'نامشخص')
     population = data.get('population', 'نامشخص')
@@ -32,15 +32,13 @@ def get_country_info(country_name):
     currency = currencies[0] if currencies else 'نامشخص'
 
     timezones = data.get('timezoneNames', [])
-    if not timezones:
-        local_time = "نامشخص"
-    else:
-        tz_name = timezones[0]
+    local_time = "نامشخص"
+    if timezones:
         try:
-            tz = pytz.timezone(tz_name)
-            local_time = datetime.datetime.now(tz).strftime("%Y-%m-%d ساعت %H:%M")
-        except Exception:
-            local_time = "خطا در محاسبه زمان"
+            tz = pytz.timezone(timezones[0])
+            local_time = datetime.datetime.now(tz).strftime("%Y-%m-%d %H:%M")
+        except:
+            pass
 
     result = f"🌍 کشور: {country_name.capitalize()}\n"
     result += f"🏛️ پایتخت: {capital}\n"
