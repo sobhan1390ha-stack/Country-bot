@@ -7,7 +7,7 @@ from flask import Flask
 import threading
 
 # ⚠️ توکن جدید خود را اینجا بگذارید
-TOKEN = '8772573584:AAHNwl5dX3GNo_MhL-jMH-N_Xq-YWDFTvjQ'
+TOKEN = '8772573584:AAHNwl5dX3GNo Mh L-jMH-N_Xq-YWDFTvjQ'
 bot = telebot.TeleBot(TOKEN)
 
 app = Flask(__name__)
